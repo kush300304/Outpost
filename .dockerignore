@@ -2,8 +2,6 @@
 *
 !CMakeLists.txt
 !common/
-!edge/
-!router/
-!storage/
-!write-api/
+!services/
+services/dashboard/
 **/*.wal

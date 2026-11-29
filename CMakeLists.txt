@@ -82,7 +82,7 @@ endif()
 
 # Include submodules and services
 add_subdirectory(common)
-add_subdirectory(storage)
-add_subdirectory(write-api)
-add_subdirectory(edge)
-add_subdirectory(router)
+add_subdirectory(services/storage)
+add_subdirectory(services/write-api)
+add_subdirectory(services/edge)
+add_subdirectory(services/router)

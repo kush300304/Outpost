@@ -7,10 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /src
 COPY CMakeLists.txt ./
 COPY common ./common
-COPY edge ./edge
-COPY router ./router
-COPY storage ./storage
-COPY write-api ./write-api
+COPY services ./services
 RUN cmake -S . -B /build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
     && cmake --build /build -j"$(nproc)" \
         --target storage_server write_api_server edge_server router_server
@@ -20,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 outpost \
     && mkdir -p /data && chown outpost /data
-COPY --from=builder /build/storage/storage_server /usr/local/bin/storage_server
+COPY --from=builder /build/services/edge/edge_server /usr/local/bin/edge_server
 USER outpost
-EXPOSE 9091
-ENTRYPOINT ["/usr/local/bin/storage_server"]
+EXPOSE 8081
+ENTRYPOINT ["/usr/local/bin/edge_server"]

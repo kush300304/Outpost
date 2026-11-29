@@ -7,7 +7,7 @@
 #
 # Needs: Windows with Google Chrome, and the compose cluster running with the dashboard on
 # http://localhost:8090 (ADMIN_ENABLED=1, the compose default). From WSL:
-#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w dashboard/tests/browserClickTest.ps1)" \
+#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w services/dashboard/tests/browserClickTest.ps1)" \
 #       -OutDir "$(wslpath -w /tmp)"
 # Pass: every guided-demo step "passed", 0 console errors, no horizontal overflow.
 param(
