@@ -19,7 +19,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="${BUILD_DIR:-$ROOT/build}"
 RUN_DIR="${RUN_DIR:-$BUILD_DIR/localCluster}"
 ALL_SERVICES=(storage write-api edge-1 edge-2 edge-3)
-if [[ -x "$BUILD_DIR/router/router_server" ]]; then
+if [[ -x "$BUILD_DIR/services/router/router_server" ]]; then
     ALL_SERVICES+=(router)
 fi
 mkdir -p "$RUN_DIR"
@@ -51,21 +51,21 @@ startService() {
         case "$service" in
             storage)
                 env PORT="$port" WAL_PATH="$RUN_DIR/storage.wal" \
-                    "$BUILD_DIR/storage/storage_server" >>"$RUN_DIR/$service.log" 2>&1 &
+                    "$BUILD_DIR/services/storage/storage_server" >>"$RUN_DIR/$service.log" 2>&1 &
                 ;;
             write-api)
                 env PORT="$port" STORAGE_HOST=127.0.0.1 STORAGE_PORT=9091 \
-                    "$BUILD_DIR/write-api/write_api_server" >>"$RUN_DIR/$service.log" 2>&1 &
+                    "$BUILD_DIR/services/write-api/write_api_server" >>"$RUN_DIR/$service.log" 2>&1 &
                 ;;
             edge-*)
                 env PORT="$port" NODE_ID="$service" WRITE_API_HOST=127.0.0.1 WRITE_API_PORT=9090 \
                     WAL_PATH="$RUN_DIR/$service.wal" \
-                    "$BUILD_DIR/edge/edge_server" >>"$RUN_DIR/$service.log" 2>&1 &
+                    "$BUILD_DIR/services/edge/edge_server" >>"$RUN_DIR/$service.log" 2>&1 &
                 ;;
             router)
                 env PORT="$port" \
                     EDGE_NODES="edge-1=127.0.0.1:8081,edge-2=127.0.0.1:8082,edge-3=127.0.0.1:8083" \
-                    "$BUILD_DIR/router/router_server" >>"$RUN_DIR/$service.log" 2>&1 &
+                    "$BUILD_DIR/services/router/router_server" >>"$RUN_DIR/$service.log" 2>&1 &
                 ;;
         esac
         echo $! >"$RUN_DIR/$service.pid"

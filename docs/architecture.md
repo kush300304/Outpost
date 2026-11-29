@@ -28,11 +28,11 @@ flowchart LR
 
 | Service | Owns | Key code |
 |---|---|---|
-| router | The hash ring of reachable edges, membership health checks, purge fan-out | `router/src/routerServer.cpp`, `common/consistentHash.*` |
-| edge (×3) | LRU cache with HTTP caching headers, per-client token buckets, circuit breaker, write queue (WAL) | `edge/src/edgeServer.cpp`, `common/{lruCache,tokenBucket,circuitBreaker,wal,httpCache}.*` |
-| write-api | Request validation, the only client of storage; passes conditional reads through | `write-api/src/apiHandlers.cpp` |
-| storage | Authoritative versioned key-value map, durable through its WAL with group commit; answers 304 | `storage/src/kvStore.cpp`, `storage/src/storageHandlers.cpp` |
-| dashboard | Static page (ES modules) + nginx proxy | `dashboard/` |
+| router | The hash ring of reachable edges, membership health checks, purge fan-out | `services/router/src/routerServer.cpp`, `common/consistentHash.*` |
+| edge (×3) | LRU cache with HTTP caching headers, per-client token buckets, circuit breaker, write queue (WAL) | `services/edge/src/edgeServer.cpp`, `common/{lruCache,tokenBucket,circuitBreaker,wal,httpCache}.*` |
+| write-api | Request validation, the only client of storage; passes conditional reads through | `services/write-api/src/apiHandlers.cpp` |
+| storage | Authoritative versioned key-value map, durable through its WAL with group commit; answers 304 | `services/storage/src/kvStore.cpp`, `services/storage/src/storageHandlers.cpp` |
+| dashboard | Static page (ES modules) + nginx proxy | `services/dashboard/` |
 
 The five primitives in `common/` are hand-built and use no third-party libraries. Services use cpp-httplib,
 nlohmann/json and spdlog.

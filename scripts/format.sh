@@ -17,8 +17,7 @@ mode="${1:-}"
 
 cd "$ROOT"
 mapfile -t files < <(git ls-files --cached --others --exclude-standard \
-    'common/*.h' 'common/*.cpp' 'edge/*.h' 'edge/*.cpp' 'router/*.h' 'router/*.cpp' \
-    'storage/*.h' 'storage/*.cpp' 'write-api/*.h' 'write-api/*.cpp' | sort -u)
+    'common/*.h' 'common/*.cpp' 'services/*.h' 'services/*.cpp' | sort -u)
 
 if command -v clang-format-18 >/dev/null 2>&1; then
     runFormat() { clang-format-18 "$@"; }

@@ -18,7 +18,7 @@ import pathlib
 import re
 import sys
 
-PROJECT_DIRS = ["common", "edge", "router", "storage", "write-api"]
+PROJECT_DIRS = ["common", "services"]
 CONTROL_WORDS = {"if", "for", "while", "switch", "catch"}
 QUALIFIERS = {"const", "override", "noexcept", "mutable", "final"}
 COLUMN_LIMIT = 100

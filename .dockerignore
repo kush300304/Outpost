@@ -1,10 +1,7 @@
-# Build context for the service images: only CMake files and sources are needed.
-.git
-.cache
-.claude
-build*/
-benchmarks/
-dashboard/
-docs/
-scripts/
+# Build context of the C++ service images: send only the CMake files and the sources they build.
+*
+!CMakeLists.txt
+!common/
+!services/
+services/dashboard/
 **/*.wal

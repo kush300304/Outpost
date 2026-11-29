@@ -5,9 +5,22 @@ and the project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Layout:** the services live under `services/` (router, edge, write-api, storage, dashboard); `common/` stays
+  at the root.
+- **README:** shorter and easier to scan.
+- **Docs:** `docs/` keeps the documents a reviewer needs: the architecture, the decision records, the
+  benchmarks and the edge stats API.
+- **Ignore files:** `.gitignore` and `.dockerignore` keep only generic rules. `.dockerignore` lists what the
+  images need instead of what they don't.
+
+### Removed
+- **From `docs/`:** the step-by-step tour, the design walkthrough, the manual test checklist, the phase gate
+  records and the final-check records. They remain in the git history.
+
 ### Fixed
-- The dashboard's browser click test (`dashboard/tests/browserClickTest.ps1`) creates its screenshot folder when
-  it does not exist, instead of failing after the guided demo.
+- The dashboard's browser click test (`services/dashboard/tests/browserClickTest.ps1`) creates its screenshot
+  folder when it does not exist, instead of failing after the guided demo.
 
 ## [1.0.1] - 2026-11-21
 

@@ -49,13 +49,13 @@ checkShutdown() {
     fi
 }
 
-checkShutdown storage 19191 PORT=19191 WAL_PATH="$WORK/storage.wal" "$BUILD_DIR/storage/storage_server"
+checkShutdown storage 19191 PORT=19191 WAL_PATH="$WORK/storage.wal" "$BUILD_DIR/services/storage/storage_server"
 checkShutdown write-api 19190 PORT=19190 STORAGE_HOST=127.0.0.1 STORAGE_PORT=19191 \
-    "$BUILD_DIR/write-api/write_api_server"
+    "$BUILD_DIR/services/write-api/write_api_server"
 checkShutdown edge 19181 PORT=19181 NODE_ID=edge-t WRITE_API_HOST=127.0.0.1 WRITE_API_PORT=19190 \
-    WAL_PATH="$WORK/edge.wal" "$BUILD_DIR/edge/edge_server"
+    WAL_PATH="$WORK/edge.wal" "$BUILD_DIR/services/edge/edge_server"
 checkShutdown router 19180 PORT=19180 EDGE_NODES="edge-t=127.0.0.1:19181" \
-    "$BUILD_DIR/router/router_server"
+    "$BUILD_DIR/services/router/router_server"
 
 if ((failures > 0)); then
     echo "shutdownTest: $failures service(s) failed"
