@@ -1,7 +1,8 @@
 # Architecture decision records
 
 Each record explains one decision that shaped Outpost: the situation, what was decided, the alternatives, and
-the consequences, good and bad. They are short on purpose; `docs/designWalkthrough.md` has the long form.
+the consequences, good and bad. They are short on purpose; [architecture.md](../architecture.md) shows how the
+pieces fit together.
 
 | # | Decision |
 |---|---|

@@ -24,8 +24,8 @@ All numbers below come from `scripts/runBenchmark.sh` runs saved under `benchmar
 - **Requests per second:** the number of requests in the 60 s measured phase divided by 60.
   - k6's own "iterations/s" averages over the whole run *including* the setup phase, so it is about 4–10 %
     lower.
-  - Summaries before `2026-11-21T1145` printed only k6's figure, and the older gate files quote it. The tables
-    below use the measured-phase rate throughout, computed from the recorded counts.
+  - Summaries before `2026-11-21T1145` printed only k6's figure. The tables below use the measured-phase rate
+    throughout, computed from the recorded counts.
 - **Machine:**
 
   ```
@@ -41,7 +41,7 @@ All numbers below come from `scripts/runBenchmark.sh` runs saved under `benchmar
 
 | Run | Commit | Requests/s | GET HIT p50 / p95 / p99 | PUT p50 / p95 / p99 |
 |---|---|---|---|---|
-| `2026-11-20T205135Z` (gate E) | `fad4267` | 2527 | 1.07 / 1.44 / 1.97 | 115.58 / 126.30 / 220.44 |
+| `2026-11-20T205135Z` (phase E) | `fad4267` | 2527 | 1.07 / 1.44 / 1.97 | 115.58 / 126.30 / 220.44 |
 | `2026-11-20T213128Z` (final check) | `2c8f199` | 2587 | 0.96 / 1.24 / 1.64 | 113.90 / 123.73 / 214.76 |
 | `2026-11-20T205318Z` (**fsync off**, reference) | `fad4267` | 7655 | 3.33 / 7.15 / 9.65 | 6.04 / 10.40 / 13.08 |
 
@@ -100,7 +100,7 @@ Concurrent writes now share one fsync, and storage no longer holds its map lock 
 Every request in every run above returned 2xx or 304 (k6 `http_req_failed` 0 %). The cache-hit ratio of plain
 GETs is 100 %, because the 1000 keys fit in the three edges' caches.
 
-### Final check from a fresh clone (`docs/finalCheck.md`)
+### Final check from a fresh clone
 
 The same three workloads were rerun on the final code from a fresh clone, on the same laptop:
 
@@ -110,7 +110,7 @@ The same three workloads were rerun on the final code from a fresh clone, on the
 | `2026-11-21T123555Z` fixed 2587/s | 2587 | 1.18 / 2.00 / 3.76 | 8.76 / 12.74 / 16.10 | 1.37 writes per fsync |
 | `2026-11-21T123727Z` conditional, 1 % writes | 5979 | 304: 3.85 / 10.80 / 16.58 | 13.08 / 24.60 / 31.98 | 78.3 % of conditional reads → 304 |
 
-- **These are 10–20 % slower than the gate runs above**, with no code difference. A laptop under WSL2 and
+- **These are 10–20 % slower than the runs above**, with no code difference. A laptop under WSL2 and
   Docker Desktop varies with temperature and background load, so treat single numbers as ±20 %.
 - **Every comparison still holds:**
   - PUT p50 at the old load is 8.76 ms against 113.90 ms before group commit;

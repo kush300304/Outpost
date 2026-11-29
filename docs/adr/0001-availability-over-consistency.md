@@ -26,4 +26,4 @@ Values converge through versioned last-writer-wins ([0002](0002-versioned-last-w
   healthy, and by ttl + `stale-if-error` (1 h) during an outage.
 - A `202` means "durable at the edge, delivered later", not "visible everywhere now".
 - **Evidence:** the chaos test kept every acknowledged write and had no failed warm read during origin outages
-  (`docs/finalCheck.md`).
+  (`benchmarks/results/2026-11-21T123241Z-chaos`).

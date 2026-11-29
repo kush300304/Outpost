@@ -6,13 +6,12 @@ what a change needs before it is merged.
 ## Build and test
 
 ```bash
-cmake -S . -B build && cmake --build build -j && ctest --test-dir build      # 163 tests, 5 suites
+cmake -S . -B build && cmake --build build -j && ctest --test-dir build      # 164 tests, 5 suites
 docker compose up -d --build --wait && scripts/integrationTest.sh            # end to end
 ```
 
-The README's *How to test it yourself* table lists every other suite: sanitizers, chaos test, benchmarks,
-dashboard checks, shutdown test. [docs/handsOnTour.md](docs/handsOnTour.md) walks through all of them step by
-step.
+The README's *Testing* section lists the other suites: the sanitizer builds, the chaos test, the dashboard
+checks and the benchmarks. `scripts/shutdownTest.sh` checks that every service stops cleanly on SIGTERM.
 
 ## Code style
 
@@ -60,6 +59,6 @@ Discuss any new dependency in an issue first.
 
 ## Numbers are measured, never estimated
 
-Every number in the README and `docs/` comes from a real run, saved under `benchmarks/results/` or `docs/gates/`
-with the hardware it ran on. If you change performance, rerun `scripts/runBenchmark.sh` and quote the new run.
+Every number in the README and `docs/` comes from a real run, saved under `benchmarks/results/` with the
+hardware it ran on. If you change performance, rerun `scripts/runBenchmark.sh` and quote the new run.
 Use `RATE=<n>` to compare two builds at the same load.
