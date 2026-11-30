@@ -3,11 +3,13 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [semantic versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.2] - 2026-11-30
+
+Repository housekeeping. The code and the HTTP API are unchanged: the services' C++ files moved without edits.
 
 ### Changed
 - **Layout:** the services live under `services/` (router, edge, write-api, storage, dashboard); `common/` stays
-  at the root.
+  at the root. A CMake build puts each service's binary under `build/services/<service>/`.
 - **README:** shorter and easier to scan.
 - **Docs:** `docs/` keeps the documents a reviewer needs: the architecture, the decision records, the
   benchmarks and the edge stats API.
